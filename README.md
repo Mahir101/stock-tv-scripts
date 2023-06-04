@@ -1,0 +1,1 @@
+# TradingView-PineScript-Quant-Technical-AI-Forex-Crypto-Gold-Indicator
