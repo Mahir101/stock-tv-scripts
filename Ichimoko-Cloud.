@@ -1,0 +1,41 @@
+TV_API_KEY=YOUR_API_KEY
+TV_API_SECRET=YOUR_API_SECRET
+
+//@version=4
+
+// Import the TradingView API library
+import tradingview.api as tv
+
+// Set the API key and secret
+tv.set_credentials("YOUR_API_KEY", "YOUR_API_SECRET")
+
+// Get the data for the specified symbol
+symbol = "EURUSD"
+data = tv.get_historical_data(symbol, "1d", "100")
+
+// Plot the data
+plot(data["close"], "Close", color = "blue")
+
+
+
+// Input parameters
+input conversionPeriods = 9;
+input basePeriods = 26;
+input laggingSpan2Periods = 52;
+input displacement = 26;
+
+// Variables
+// The conversion line
+real conversionLine = IchimokuConversionLine(conversionPeriods);
+
+// The base line
+real baseLine = IchimokuBaseLine(basePeriods);
+
+// The lagging span 2
+real laggingSpan2 = IchimokuLaggingSpan2(laggingSpan2Periods);
+
+// The Ichimoku cloud
+real cloud = (conversionLine - laggingSpan2) / displacement;
+
+// Plot the Ichimoku cloud
+plot(cloud, "Ichimoku Cloud", color = "Gray");
