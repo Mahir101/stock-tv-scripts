@@ -1,4 +1,4 @@
-# Trading strategies and indicators wrriten in PineScripts for TradingView
+# Trading strategies and indicators written in PineScripts for TradingView
 
 Welcome to the PineScript Trading Strategies Repository! This GitHub repository contains a comprehensive collection of famous trading strategies and their mixtures, leveraging the power of PineScript on the TradingView platform. Whether you're a beginner looking to explore various trading strategies or an experienced trader seeking inspiration for your own algorithmic trading systems, this repository is a valuable resource for you.
 
