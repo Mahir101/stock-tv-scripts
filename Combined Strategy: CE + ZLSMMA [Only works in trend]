@@ -1,0 +1,31 @@
+//@version=5
+indicator("Combined Strategy: CE + ZLSMMA", overlay=true)
+
+// Chandelier Exit
+chandelierLength = input(22, title="Chandelier Length")
+atrMultiplier = input(3.0, title="ATR Multiplier")
+
+longStop = ta.highest(high, chandelierLength) - (atrMultiplier * ta.atr(chandelierLength))
+shortStop = ta.lowest(low, chandelierLength) + (atrMultiplier * ta.atr(chandelierLength))
+
+// Zero-Lag Smoothed Moving Average (ZLSMMA)
+length = input(20, title="ZLSMMA Length")
+offset = input(0, title="ZLSMMA Offset")
+zlsMMA = ta.ema(ta.ema(close, length), length) + offset
+
+// Strategy Conditions
+enterLong = ta.crossover(close, zlsMMA) and close > longStop
+enterShort = ta.crossunder(close, zlsMMA) and close < shortStop
+
+var arrowSymbol = 0
+if enterLong
+    arrowSymbol := 1
+else if enterShort
+    arrowSymbol := -1
+else 
+    arrowSymbol := 0
+
+plotarrow(arrowSymbol, colorup=color.green, colordown=color.red, offset=-1)
+
+// bgcolor(enterLong ? color.green : na)
+// bgcolor(enterShort ? color.red : na)
