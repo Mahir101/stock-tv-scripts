@@ -31,4 +31,5 @@ Contributions to this repository are highly appreciated! If you have a unique tr
 
 Happy trading and happy coding!
 
-Disclaimer: The strategies provided in this repository are for educational and informational purposes only. Trading involves risks, and past performance is not indicative of future results. Always conduct thorough research and exercise caution when executing trades.
+# Disclaimer:
+The strategies provided in this repository are for educational and informational purposes only. Trading involves risks, and past performance is not indicative of future results. Always conduct thorough research and exercise caution when executing trades.
