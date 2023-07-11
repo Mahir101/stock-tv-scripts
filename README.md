@@ -4,23 +4,8 @@ Welcome to the PineScript Trading Strategies Repository! This GitHub repository 
 
 In this repository, you will find a wide range of trading strategies implemented in PineScript, a domain-specific scripting language specifically designed for creating custom indicators and strategies on TradingView. PineScript offers a user-friendly syntax and powerful built-in functions, making it an ideal choice for both novice and advanced traders.
 
-The trading strategies included in this repository have been carefully curated to cover various trading styles, timeframes, and markets. We have gathered insights from the trading community and selected the most popular and widely used indicators on TradingView. Some of the indicators you can expect to find here include:
+The trading strategies included in this repository have been carefully curated to cover various trading styles, timeframes, and markets. We have gathered insights from the trading community and selected the most popular and widely used indicators on TradingView. Some of the indicators you can expect to find here are advanced and you need to learn how they behave.
 
-Moving Averages (Simple Moving Average, Exponential Moving Average)
-Relative Strength Index (RSI)
-Bollinger Bands
-Stochastic Oscillator
-MACD (Moving Average Convergence Divergence)
-Volume Profile
-Fibonacci Retracement
-Ichimoku Cloud
-Average True Range (ATR)
-Money Flow Index (MFI)
-Parabolic SAR
-Williams %R
-On-Balance Volume (OBV)
-VWAP (Volume-Weighted Average Price)
-Pivot Points
 These indicators, among others, have proven to be effective tools in technical analysis and have gained widespread popularity among traders of all levels. By exploring the implementation of these indicators within different trading strategies, you can gain valuable insights into their applications and potential trading opportunities.
 
 Each trading strategy in this repository is accompanied by comprehensive documentation and code examples, enabling you to understand the logic behind the strategy and how to implement it in your own TradingView scripts. We have also provided backtesting results and performance metrics whenever available, giving you an idea of how these strategies have performed in historical market conditions.
