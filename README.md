@@ -16,5 +16,9 @@ Contributions to this repository are highly appreciated! If you have a unique tr
 
 Happy trading and happy coding!
 
+# EMA 50/200:
+<img width="567" alt="Screenshot 2023-07-11 at 8 39 18 PM" src="https://github.com/Mahir101/PineScripts-TradingView/assets/24873872/0d0d7473-86a3-4e64-a471-c8e55019bc8d">
+
+
 # Disclaimer:
 The strategies provided in this repository are for educational and informational purposes only. Trading involves risks, and past performance is not indicative of future results. Always conduct thorough research and exercise caution when executing trades.
