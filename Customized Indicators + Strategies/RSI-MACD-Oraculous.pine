@@ -1,7 +1,10 @@
 //@Author Md. Mahir Labib
 
-// This indicator is a combination of RSI and MACD indicators.
-// Please buy or sell when the trend is confirmed and there was a congruence of multiple signals
+// This indicator is a combination of RSI and MACD indicators and works like an ORACLE
+// Please buy or sell when the trend is confirmed and there is a congruence of multiple signals
+// If fib retracement is not going below 0.386, don't close the position, now way don't do it
+// This is like Oracle, it will give you sell signals for a very long time
+// it indicates that there are sellers in the market, the market may crash down or go downtrend or uptrend anytime sooner or later
 
 //@version=5
 indicator("RSI and MACD Indicator", overlay=true)
