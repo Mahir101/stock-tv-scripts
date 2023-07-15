@@ -1,0 +1,29 @@
+//@Author Md. Mahir Labib
+
+// This indicator is a combination of RSI and MACD indicators.
+// Please buy or sell when the trend is confirmed and there was a congruence of multiple signals
+
+//@version=5
+indicator("RSI and MACD Indicator", overlay=true)
+
+// RSI
+rsi_length = input(14, title="RSI Length")
+rsi_oversold = input(30, title="RSI Oversold Level")
+rsi_overbought = input(70, title="RSI Overbought Level")
+rsi = ta.rsi(close, rsi_length)
+
+// MACD
+macd_fast = input(12, title="MACD Fast Length")
+macd_slow = input(26, title="MACD Slow Length")
+macd_signal = input(9, title="MACD Signal Length")
+[macd, macd_signalx, _] = ta.macd(close, macd_fast, macd_slow, macd_signal)
+
+// Buy signal
+buy_signal = rsi < rsi_oversold or ta.crossover(macd_signalx, 0)
+
+// Sell signal
+sell_signal = rsi > rsi_overbought or ta.crossunder(macd_signalx, 0)
+
+// Plot signals
+plotshape(buy_signal, style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small, text="Buy")
+plotshape(sell_signal, style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small, text="Sell")
