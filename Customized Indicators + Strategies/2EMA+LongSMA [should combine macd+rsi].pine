@@ -1,0 +1,16 @@
+//@version=5
+//@ Md. Mahir Labib
+indicator("1 min scalping", shorttitle="Scalping", overlay=true)
+a = ta.ema(close, 14)
+b = ta.ema(close, 26)
+c = ta.sma(close, 55)
+
+long = ta.cross(a, c) and a > b
+short = ta.cross(a, c) and a < b
+plot(a, title="14", color=color.red, linewidth=3)
+plot(b, title="26", color=color.blue, linewidth=3)
+plot(c, title="55", color=color.green, linewidth=3)
+
+alertcondition(long, title='Long EMA Signal', message='Long EMA Signal')
+alertcondition(short, title='Short EMA Signal', message='Short EMA Signal')
+plot(close)
