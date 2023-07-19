@@ -15,13 +15,52 @@ xATRTrailingStop = 0.0
 xATRTrailingStop := iff(src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0), max(nz(xATRTrailingStop[1]), src - nLoss),
    iff(src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0), min(nz(xATRTrailingStop[1]), src + nLoss), 
    iff(src > nz(xATRTrailingStop[1], 0), src - nLoss, src + nLoss)))
- 
+'''
+The code snippet first initializes the trailing stop to 0.0. Then, it uses the iff() function to check if the current bar is a higher high or a lower low. If the current bar is a higher high, the trailing stop is set to the maximum of the previous trailing stop and the current bar price minus the normalized loss. If the current bar is a lower low, the trailing stop is set to the minimum of the previous trailing stop and the current bar price plus the normalized loss. If the current bar is neither a higher high nor a lower low, the trailing stop is set to the previous trailing stop.
+
+Here is an explanation of the code snippet:
+
+The iff() function is a conditional statement. The iff() function takes three arguments: the condition, the true value, and the false value.
+The nz() function checks if a value is not zero. The nz() function takes one argument: the value to check.
+The max() function returns the maximum of two values. The max() function takes two arguments: the first value and the second value.
+The min() function returns the minimum of two values. The min() function takes two arguments: the first value and the second value.
+I hope this explanation helps!
+
+Here is an example of how the trailing stop would be calculated:
+
+Suppose the previous trailing stop is 100, the current bar price is 110, and the normalized loss is 10.
+If the current bar is a higher high, the trailing stop would be updated to 110 - 10 = 100.
+If the current bar is a lower low, the trailing stop would be updated to 110 + 10 = 120.
+If the current bar is neither a higher high nor a lower low, the trailing stop would remain at 100.
+I hope this helps! Let me know if you have any other questions.
+''' 
 pos = 0   
 pos :=	iff(src[1] < nz(xATRTrailingStop[1], 0) and src > nz(xATRTrailingStop[1], 0), 1,
    iff(src[1] > nz(xATRTrailingStop[1], 0) and src < nz(xATRTrailingStop[1], 0), -1, nz(pos[1], 0))) 
    
 xcolor = pos == -1 ? color.red: pos == 1 ? color.green : color.blue 
 
+
+'''
+The code snippet you provided calculates the position of the current bar and sets the color of the bar accordingly. The position is either long (1), short (-1), or neutral (0).
+
+The code snippet first initializes the position to 0. Then, it uses the iff() function to check if the current bar is a long bar or a short bar. If the current bar is a long bar, the position is set to 1. If the current bar is a short bar, the position is set to -1. If the current bar is neither a long bar nor a short bar, the position is set to the previous position.
+
+The code snippet then uses the pos == -1 and pos == 1 expressions to set the color of the bar. If the position is -1, the color of the bar is set to red. If the position is 1, the color of the bar is set to green. If the position is 0, the color of the bar is set to blue.
+
+Here is an explanation of the code snippet:
+
+The iff() function is a conditional statement. The iff() function takes three arguments: the condition, the true value, and the false value.
+The nz() function checks if a value is not zero. The nz() function takes one argument: the value to check.
+I hope this explanation helps!
+
+Here is an example of how the position and color of the bar would be calculated:
+
+Suppose the previous position is 0, the current bar price is above the trailing stop, and the normalized loss is 10.
+If the current bar is a long bar, the position would be updated to 1. The color of the bar would be set to green.
+If the current bar is a short bar, the position would be updated to -1. The color of the bar would be set to red.
+If the current bar is neither a long bar nor a short bar, the position would remain at 0. The color of the bar would be set to blue.
+'''
 ema   = ema(src,1)
 above = crossover(ema, xATRTrailingStop)
 below = crossover(xATRTrailingStop, ema)
@@ -73,3 +112,34 @@ alertcondition(sell, "UT Short", "UT Short")
 // measures market volatility by decomposing the entire range of an asset price for that period. 
 // Specifically, ATR is a measure of volatility introduced by market technician J. Welles Wilder Jr. in his book,
 // "New Concepts in Technical Trading Systems."
+
+
+
+'''
+
+Explanation of the code:
+
+The indicator begins with defining input variables using the input function, which allows users to customize the parameters of the study. The inputs include:
+
+a: Represents the sensitivity or key value for the study, with a default value of 1.
+c: Represents the period for calculating the Average True Range (ATR), with a default value of 10.
+h: Represents a boolean input to enable or disable Heikin Ashi candle signals, with a default value of false.
+Next, the code calculates the ATR and sets the initial value for a trailing stop loss variable (xATRTrailingStop) to 0.0.
+
+The src variable is assigned the value of either the closing price or the Heikin Ashi close, depending on the value of the h input.
+
+The code then defines the trailing stop loss logic using conditional statements. The xATRTrailingStop variable is updated based on the current src value and the previous value of xATRTrailingStop. If the src value is higher than the previous xATRTrailingStop value and the previous src value, it sets the xATRTrailingStop to the maximum of the previous xATRTrailingStop and the difference between src and nLoss (calculated as a * xATR). Similarly, if the src value is lower than the previous xATRTrailingStop value and the previous src value, it sets the xATRTrailingStop to the minimum of the previous xATRTrailingStop and the sum of the previous src and nLoss. If the src value is higher or lower than the previous xATRTrailingStop value, it sets the xATRTrailingStop to the src value adjusted by nLoss.
+
+The code then determines the position (pos) based on the relationship between the current src and the previous xATRTrailingStop values. If the previous src is lower than the previous xATRTrailingStop and the current src is higher, the pos is set to 1 (long position). If the previous src is higher than the previous xATRTrailingStop and the current src is lower, the pos is set to -1 (short position). Otherwise, it retains the previous pos value or sets it to 0 if there is no previous pos value.
+
+The xcolor variable determines the color for plotting based on the pos value. If pos is -1, the color is set to red. If pos is 1, the color is set to green. Otherwise, the color is set to blue.
+
+The code calculates an exponential moving average (ema) of the src value with a period of 1. It then defines the conditions for buy and sell signals based on the comparison between src and xATRTrailingStop.
+
+The code uses the plotshape function to plot labels ("Buy" and "Sell") on the chart when the corresponding buy or sell conditions are met. The labels are placed either below or above the bars, and the colors are set to green for buy signals and red for sell signals.
+
+The barcolor function is used to color the bars on the chart based on the buy or sell conditions. The bars are colored green for buy signals and red for sell signals.
+
+Finally, the alertcondition function is used to trigger alerts when buy or sell conditions are met. These alerts can be configured in the TradingView platform to notify the user of potential trading opportunities.
+
+'''
