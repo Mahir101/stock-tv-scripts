@@ -1,0 +1,75 @@
+//@version=4
+study(title="UT Bot Alerts", overlay = true)
+
+// Inputs
+a = input(1,     title = "Key Vaule. 'This changes the sensitivity'")
+c = input(10,    title = "ATR Period")
+h = input(false, title = "Signals from Heikin Ashi Candles")
+
+xATR  = atr(c)
+nLoss = a * xATR
+
+src = h ? security(heikinashi(syminfo.tickerid), timeframe.period, close, lookahead = false) : close
+
+xATRTrailingStop = 0.0
+xATRTrailingStop := iff(src > nz(xATRTrailingStop[1], 0) and src[1] > nz(xATRTrailingStop[1], 0), max(nz(xATRTrailingStop[1]), src - nLoss),
+   iff(src < nz(xATRTrailingStop[1], 0) and src[1] < nz(xATRTrailingStop[1], 0), min(nz(xATRTrailingStop[1]), src + nLoss), 
+   iff(src > nz(xATRTrailingStop[1], 0), src - nLoss, src + nLoss)))
+ 
+pos = 0   
+pos :=	iff(src[1] < nz(xATRTrailingStop[1], 0) and src > nz(xATRTrailingStop[1], 0), 1,
+   iff(src[1] > nz(xATRTrailingStop[1], 0) and src < nz(xATRTrailingStop[1], 0), -1, nz(pos[1], 0))) 
+   
+xcolor = pos == -1 ? color.red: pos == 1 ? color.green : color.blue 
+
+ema   = ema(src,1)
+above = crossover(ema, xATRTrailingStop)
+below = crossover(xATRTrailingStop, ema)
+
+buy  = src > xATRTrailingStop and above 
+sell = src < xATRTrailingStop and below
+
+barbuy  = src > xATRTrailingStop 
+barsell = src < xATRTrailingStop 
+
+plotshape(buy,  title = "Buy",  text = 'Buy',  style = shape.labelup,   location = location.belowbar, color= color.green, textcolor = color.white, transp = 0, size = size.tiny)
+plotshape(sell, title = "Sell", text = 'Sell', style = shape.labeldown, location = location.abovebar, color= color.red,   textcolor = color.white, transp = 0, size = size.tiny)
+
+barcolor(barbuy  ? color.green : na)
+barcolor(barsell ? color.red   : na)
+
+alertcondition(buy,  "UT Long",  "UT Long")
+alertcondition(sell, "UT Short", "UT Short")
+
+
+
+
+// The indicator takes three inputs:
+
+// a: The key value, which changes the sensitivity of the indicator.
+// c: The ATR period.
+// h: Whether to use signals from Heikin Ashi candles.
+// The indicator first calculates the ATR and the normalized loss. 
+// Then, it creates a trailing stop based on the ATR and the normalized loss.
+// The trailing stop is updated on each bar, and it is used to generate buy and sell signals.
+// The indicator also plots shapes and colors the bars to indicate the buy and sell signals. Additionally, it generates alerts for buy and sell signals.
+
+// Here is an explanation of the functions used here:
+
+// The indicator() function defines the indicator. The title parameter sets the title of the indicator, and the overlay parameter specifies whether the indicator should be overlaid on the chart.
+// The input() function defines the inputs for the indicator. The title parameter sets the title of the input, and the default parameter specifies the default value for the input.
+// The atr() function calculates the ATR. The c parameter specifies the ATR period.
+// The iff() function is a conditional statement. The iff() function takes three arguments: the condition, the true value, and the false value.
+// The ema() function calculates the exponential moving average. The src parameter specifies the source data, and the n parameter specifies the number of periods for the moving average.
+// The crossover() function checks if two indicators have crossed. The ema and xATRTrailingStop parameters specify the two indicators.
+// The plotshape() function plots a shape on the chart. The buy and sell parameters specify the conditions for the shape, and the title and text parameters specify the title and text of the shape.
+// The barcolor() function colors the bars on the chart. The barbuy and barsell parameters specify the conditions for the bar color, and the color parameter specifies the color of the bars.
+// The alertcondition() function generates an alert. The buy and sell parameters specify the conditions for the alert, and the title and text parameters specify the title and text of the alert.
+
+// what is trailing stop loss?
+// A trailing stop loss is a type of stock order. Using this order will trigger a sale of your investment in the event its price drops below a certain level. The trailing stop loss order can help make the decision to sell easier, more rational and less emotional.
+// what is ATR and what it indicates in the market?
+// The average true range (ATR) is a technical analysis indicator that 
+// measures market volatility by decomposing the entire range of an asset price for that period. 
+// Specifically, ATR is a measure of volatility introduced by market technician J. Welles Wilder Jr. in his book,
+// "New Concepts in Technical Trading Systems."
