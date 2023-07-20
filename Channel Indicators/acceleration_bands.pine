@@ -1,5 +1,5 @@
 //@version=3
-// Copyright (c) Md. Mahir Labib// Acceleration Bands script may be freely distributed under the MIT license.
+//@Author Md. Mahir Labib
 study(title="Acceleration Bands", shorttitle="AB", overlay=true)
 
 length = input(title="Length", type=integer, defval=20)
