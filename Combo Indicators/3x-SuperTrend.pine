@@ -1,0 +1,30 @@
+//@version = 5
+//@Author Md. Mahir Labib
+strategy(overlay=true, shorttitle="Triple SuperTrend", default_qty_type = strategy.percent_of_equity, initial_capital = 100000, default_qty_value = 100, pyramiding = 0, title="Triple Supertrend")
+ATRlength1 = input(10, title="ATR Length-1")
+ATRlength2 = input(11, title="ATR Length-2")
+ATRlength3 = input(12, title="ATR Length-3")
+
+ATRmultiplier1 = input(1, title="ATR Multiplier-1")
+ATRmultiplier2 = input(2, title="ATR Multiplier-2")
+ATRmultiplier3 = input(3, title="ATR Multiplier-3")
+
+[t1,d1] = ta.supertrend(ATRmultiplier1, ATRlength1)
+[t2,d2] = ta.supertrend(ATRmultiplier2, ATRlength2)
+[t3,d3] = ta.supertrend(ATRmultiplier3, ATRlength3)
+
+
+plot(d1 < 0 ? t1 : na, "Up direction", color = color.green, style=plot.style_linebr)
+plot(d1 > 0 ? t1 : na, "Down direction", color = color.red, style=plot.style_linebr)
+
+plot(d2 < 0 ? t2 : na, "Up direction", color = color.green, style=plot.style_linebr)
+plot(d2 > 0 ? t2 : na, "Down direction", color = color.red, style=plot.style_linebr)
+
+plot(d3 < 0 ? t3 : na, "Up direction", color = color.green, style=plot.style_linebr)
+plot(d3 > 0 ? t3 : na, "Down direction", color = color.red, style=plot.style_linebr)
+
+buy_signal = d1 < 0 and t1 and d2 < 0 and t2 and d3 < 0 and t3
+sell_signal = d1 > 0 and t1 and d2 > 0 and t2 and d3 > 0 and t3
+
+strategy.entry("Short", strategy.short, when = sell_signal, alert_message = "Buy Signal!")
+strategy.entry("Buy", strategy.long, when = buy_signal, alert_message = "Buy Signal!")
